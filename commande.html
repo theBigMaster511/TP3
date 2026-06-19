@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande</title>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Connexion</a> |
+    <a href="inscription.html">Inscription</a> |
+    <a href="commande.html">Commande</a> |
+    <a href="recherche.html">Recherche</a> |
+    <a href="admission.html">Admission</a>
+  </nav>
+  <hr>
+
+  <form method="post" action="#">
+
+    <!-- Section Votre commande -->
+    <fieldset>
+      <legend>Votre commande</legend>
+      <div>
+        <label for="produit">Produit :</label>
+        <select id="produit" name="produit">
+          <option value="ordinateur_portable">Ordinateur portable</option>
+          <option value="souris">Souris</option>
+          <option value="clavier">Clavier</option>
+          <option value="webcam">Webcam</option>
+          <option value="casque">Casque</option>
+        </select>
+      </div>
+      <div>
+        <label for="quantite">Quantité :</label>
+        <input type="number" id="quantite" name="quantite" min="1" max="10" value="1" required>
+      </div>
+      <div>
+        <label for="couleur">Couleur préférée du produit :</label>
+        <input type="color" id="couleur" name="couleur" value="#000000">
+      </div>
+      <div>
+        <label for="date_livraison">Date de livraison souhaitée :</label>
+        <input type="date" id="date_livraison" name="date_livraison" min="2026-06-21" required>
+      </div>
+      <div>
+        <label for="heure_livraison">Heure de livraison :</label>
+        <input type="time" id="heure_livraison" name="heure_livraison" min="08:00" max="18:00" step="1800">
+      </div>
+    </fieldset>
+
+    <!-- Section Livraison -->
+    <fieldset>
+      <legend>Livraison</legend>
+      <div>
+        <span>Mode de livraison :</span>
+        <input type="radio" id="domicile" name="mode_livraison" value="domicile">
+        <label for="domicile">Domicile</label>
+        <input type="radio" id="point_relais" name="mode_livraison" value="point_relais">
+        <label for="point_relais">Point relais</label>
+        <input type="radio" id="retrait_magasin" name="mode_livraison" value="retrait_magasin">
+        <label for="retrait_magasin">Retrait en magasin</label>
+      </div>
+      <div>
+        <label for="adresse">Adresse complète :</label>
+        <textarea id="adresse" name="adresse" rows="3" required></textarea>
+      </div>
+      <div>
+        <label for="code_postal">Code postal :</label>
+        <input type="text" id="code_postal" name="code_postal" pattern="[0-9]{5}" title="5 chiffres" required>
+      </div>
+      <div>
+        <label for="ville">Ville :</label>
+        <input type="text" id="ville" name="ville" list="villes">
+        <datalist id="villes">
+          <option value="Dakar">
+          <option value="Thiès">
+          <option value="Saint-Louis">
+          <option value="Kaolack">
+          <option value="Touba">
+        </datalist>
+      </div>
+    </fieldset>
+
+    <!-- Section Paiement -->
+    <fieldset>
+      <legend>Paiement</legend>
+      <div>
+        <label for="paiement">Moyen de paiement :</label>
+        <select id="paiement" name="paiement">
+          <option value="carte_bancaire">Carte bancaire</option>
+          <option value="wave">Wave</option>
+          <option value="orange_money">Orange Money</option>
+          <option value="paypal">PayPal</option>
+          <option value="virement">Virement</option>
+        </select>
+      </div>
+      <div>
+        <label for="mobile_money">Numéro de téléphone mobile money :</label>
+        <input type="tel" id="mobile_money" name="mobile_money" pattern="[0-9]{9}">
+      </div>
+      <div>
+        <input type="checkbox" id="cgv" name="cgv" required>
+        <label for="cgv">Je confirme ma commande et accepte les CGV</label>
+      </div>
+      <div>
+        <button type="submit">Passer la commande</button>
+      </div>
+    </fieldset>
+
+  </form>
+
+</body>
+</html>

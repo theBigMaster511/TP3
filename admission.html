@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier d'admission universitaire</title>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Connexion</a> |
+    <a href="inscription.html">Inscription</a> |
+    <a href="commande.html">Commande</a> |
+    <a href="recherche.html">Recherche</a> |
+    <a href="admission.html">Admission</a>
+  </nav>
+  <hr>
+
+  <form method="post" action="#">
+
+    <input type="hidden" name="annee_candidature" value="2025">
+
+    <!-- Section 1 : État civil et identité -->
+    <fieldset>
+      <legend>État civil et identité</legend>
+
+      <div>
+        <label for="civilite">Civilité :</label>
+        <select id="civilite" name="civilite">
+          <option value="M">M.</option>
+          <option value="Mme">Mme</option>
+          <option value="Dr">Dr</option>
+          <option value="Pr">Pr</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+      </div>
+
+      <div>
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" required>
+      </div>
+
+      <div>
+        <label for="date_naissance">Date de naissance :</label>
+        <input type="date" id="date_naissance" name="date_naissance" required>
+      </div>
+
+      <div>
+        <label for="lieu_naissance">Lieu de naissance :</label>
+        <input type="text" id="lieu_naissance" name="lieu_naissance">
+      </div>
+
+      <div>
+        <label for="nationalite">Nationalité :</label>
+        <input type="text" id="nationalite" name="nationalite" list="nationalites">
+        <datalist id="nationalites">
+          <option value="Sénégalaise">
+          <option value="Mauritanienne">
+          <option value="Malienne">
+          <option value="Ivoirienne">
+          <option value="Guinéenne">
+          <option value="Béninoise">
+          <option value="Burkinabè">
+          <option value="Togolaise">
+        </datalist>
+      </div>
+
+      <div>
+        <label for="piece_identite">Numéro de pièce d'identité :</label>
+        <input type="text" id="piece_identite" name="piece_identite" pattern="[A-Z0-9]{6,20}" title="Numéro de pièce d'identité (6 à 20 caractères alphanumériques)" required>
+      </div>
+
+      <div>
+        <label for="photo">Photo d'identité :</label>
+        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required>
+      </div>
+
+    </fieldset>
+
+    <!-- Section 2 : Coordonnées -->
+    <fieldset>
+      <legend>Coordonnées</legend>
+
+      <div>
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div>
+        <label for="email_confirm">Confirmation email :</label>
+        <input type="email" id="email_confirm" name="email_confirm" required>
+      </div>
+
+      <div>
+        <label for="tel_principal">Téléphone principal :</label>
+        <input type="tel" id="tel_principal" name="tel_principal" pattern="[0-9]{9}" title="9 chiffres" required>
+      </div>
+
+      <div>
+        <label for="tel_secondaire">Téléphone secondaire :</label>
+        <input type="tel" id="tel_secondaire" name="tel_secondaire" pattern="[0-9]{9}" title="9 chiffres">
+      </div>
+
+      <div>
+        <label for="adresse_postale">Adresse postale complète :</label>
+        <textarea id="adresse_postale" name="adresse_postale" rows="4"></textarea>
+      </div>
+
+      <div>
+        <label for="region">Région :</label>
+        <select id="region" name="region">
+          <option value="dakar">Dakar</option>
+          <option value="thies">Thiès</option>
+          <option value="saint_louis">Saint-Louis</option>
+          <option value="louga">Louga</option>
+          <option value="matam">Matam</option>
+          <option value="tambacounda">Tambacounda</option>
+          <option value="kaolack">Kaolack</option>
+          <option value="kaffrine">Kaffrine</option>
+          <option value="fatick">Fatick</option>
+          <option value="diourbel">Diourbel</option>
+          <option value="kolda">Kolda</option>
+          <option value="sedhiou">Sédhiou</option>
+          <option value="ziguinchor">Ziguinchor</option>
+          <option value="kedougou">Kédougou</option>
+        </select>
+      </div>
+
+    </fieldset>
+
+    <!-- Section 3 : Cursus académique -->
+    <fieldset>
+      <legend>Cursus académique</legend>
+
+      <div>
+        <label for="diplome">Diplôme obtenu :</label>
+        <select id="diplome" name="diplome">
+          <option value="bfem">BFEM</option>
+          <option value="bac">BAC</option>
+          <option value="licence">Licence</option>
+          <option value="master">Master</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <div>
+        <span>Mention :</span>
+        <input type="radio" id="passable" name="mention" value="passable">
+        <label for="passable">Passable</label>
+        <input type="radio" id="assez_bien" name="mention" value="assez_bien">
+        <label for="assez_bien">Assez Bien</label>
+        <input type="radio" id="bien" name="mention" value="bien">
+        <label for="bien">Bien</label>
+        <input type="radio" id="tres_bien" name="mention" value="tres_bien">
+        <label for="tres_bien">Très Bien</label>
+        <input type="radio" id="excellent" name="mention" value="excellent">
+        <label for="excellent">Excellent</label>
+      </div>
+
+      <div>
+        <label for="annee_obtention">Année d'obtention :</label>
+        <input type="number" id="annee_obtention" name="annee_obtention" min="2000" max="2025" required>
+      </div>
+
+      <div>
+        <label for="etablissement">Établissement d'origine :</label>
+        <input type="text" id="etablissement" name="etablissement" required>
+      </div>
+
+      <div>
+        <label for="releve_notes">Relevé de notes :</label>
+        <input type="file" id="releve_notes" name="releve_notes" accept=".pdf" required>
+      </div>
+
+      <div>
+        <label for="autres_diplomes">Autres diplômes ou certifications :</label>
+        <textarea id="autres_diplomes" name="autres_diplomes" rows="4"></textarea>
+      </div>
+
+    </fieldset>
+
+    <!-- Section 4 : Formation souhaitée -->
+    <fieldset>
+      <legend>Formation souhaitée</legend>
+
+      <div>
+        <label for="filiere_1">Filière demandée en 1er choix :</label>
+        <select id="filiere_1" name="filiere_1">
+          <optgroup label="Informatique">
+            <option value="genie_logiciel">Génie Logiciel</option>
+            <option value="reseau_securite">Réseau et Sécurité</option>
+            <option value="ia_data">IA et Data Science</option>
+          </optgroup>
+          <optgroup label="Gestion">
+            <option value="comptabilite">Comptabilité</option>
+            <option value="marketing">Marketing</option>
+            <option value="finance">Finance</option>
+          </optgroup>
+          <optgroup label="Sciences">
+            <option value="maths">Mathématiques</option>
+            <option value="physique_chimie">Physique-Chimie</option>
+            <option value="biologie">Biologie</option>
+          </optgroup>
+          <optgroup label="Lettres">
+            <option value="lettres_modernes">Lettres Modernes</option>
+            <option value="anglais">Anglais</option>
+            <option value="communication">Communication</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <label for="filiere_2">Filière demandée en 2e choix :</label>
+        <select id="filiere_2" name="filiere_2">
+          <optgroup label="Informatique">
+            <option value="genie_logiciel">Génie Logiciel</option>
+            <option value="reseau_securite">Réseau et Sécurité</option>
+            <option value="ia_data">IA et Data Science</option>
+          </optgroup>
+          <optgroup label="Gestion">
+            <option value="comptabilite">Comptabilité</option>
+            <option value="marketing">Marketing</option>
+            <option value="finance">Finance</option>
+          </optgroup>
+          <optgroup label="Sciences">
+            <option value="maths">Mathématiques</option>
+            <option value="physique_chimie">Physique-Chimie</option>
+            <option value="biologie">Biologie</option>
+          </optgroup>
+          <optgroup label="Lettres">
+            <option value="lettres_modernes">Lettres Modernes</option>
+            <option value="anglais">Anglais</option>
+            <option value="communication">Communication</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <span>Régime d'études souhaité :</span>
+        <input type="radio" id="presentiel" name="regime" value="presentiel">
+        <label for="presentiel">Présentiel</label>
+        <input type="radio" id="distanciel" name="regime" value="distanciel">
+        <label for="distanciel">Distanciel</label>
+        <input type="radio" id="hybride" name="regime" value="hybride">
+        <label for="hybride">Hybride</label>
+      </div>
+
+      <div>
+        <span>Langues maîtrisées :</span>
+        <input type="checkbox" id="langue_fr" name="langues" value="francais">
+        <label for="langue_fr">Français</label>
+        <input type="checkbox" id="langue_en" name="langues" value="anglais">
+        <label for="langue_en">Anglais</label>
+        <input type="checkbox" id="langue_ar" name="langues" value="arabe">
+        <label for="langue_ar">Arabe</label>
+        <input type="checkbox" id="langue_autre" name="langues" value="autre">
+        <label for="langue_autre">Autre</label>
+        <label for="autre_langue">Autre langue :</label>
+        <input type="text" id="autre_langue" name="autre_langue">
+      </div>
+
+      <div>
+        <label for="niveau_anglais">Niveau d'anglais :</label>
+        <input type="range" id="niveau_anglais" name="niveau_anglais" min="0" max="5" value="0">
+        <span>0=Débutant, 5=Bilingue</span>
+      </div>
+
+    </fieldset>
+
+    <!-- Section 5 : Motivation et documents -->
+    <fieldset>
+      <legend>Motivation et documents</legend>
+
+      <div>
+        <label for="motivation">Lettre de motivation :</label>
+        <textarea id="motivation" name="motivation" rows="8" minlength="200" maxlength="2000" required></textarea>
+      </div>
+
+      <div>
+        <label for="connaissance">Comment avez-vous connu notre université :</label>
+        <select id="connaissance" name="connaissance">
+          <option value="salon">Salon étudiant</option>
+          <option value="recommandation">Recommandation</option>
+          <option value="internet">Internet</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="document_joint">Document joint complémentaire :</label>
+        <input type="file" id="document_joint" name="document_joint" accept=".pdf,.doc,.docx">
+      </div>
+
+    </fieldset>
+
+    <!-- Section 6 : Déclaration et soumission -->
+    <fieldset>
+      <legend>Déclaration et soumission</legend>
+
+      <div>
+        <input type="checkbox" id="exactitude" name="exactitude" required>
+        <label for="exactitude">Je certifie l'exactitude des informations fournies</label>
+      </div>
+
+      <div>
+        <input type="checkbox" id="confidentialite" name="confidentialite" required>
+        <label for="confidentialite">J'accepte la politique de confidentialité</label>
+      </div>
+
+      <div>
+        <button type="submit">Soumettre ma candidature</button>
+        <button type="reset">Réinitialiser</button>
+      </div>
+
+      <p>&#9888; Vérifiez vos informations avant de soumettre. Toute fausse déclaration entraîne l'annulation de la candidature.</p>
+
+    </fieldset>
+
+  </form>
+
+</body>
+</html>

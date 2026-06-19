@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recherche avancée</title>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Connexion</a> |
+    <a href="inscription.html">Inscription</a> |
+    <a href="commande.html">Commande</a> |
+    <a href="recherche.html">Recherche</a> |
+    <a href="admission.html">Admission</a>
+  </nav>
+  <hr>
+
+  <form method="get" action="#">
+
+    <!-- Barre de recherche principale -->
+    <div>
+      <label for="q">Rechercher :</label>
+      <input type="search" id="q" name="q" placeholder="Titre, auteur, mot-clé…" autofocus required>
+      <button type="submit">Rechercher</button>
+    </div>
+
+    <!-- Filtres avancés -->
+    <fieldset>
+      <legend>Affiner la recherche</legend>
+
+      <div>
+        <span>Type de document :</span>
+        <input type="checkbox" id="livre" name="type" value="livre">
+        <label for="livre">Livre</label>
+        <input type="checkbox" id="article" name="type" value="article">
+        <label for="article">Article</label>
+        <input type="checkbox" id="these" name="type" value="these">
+        <label for="these">Thèse</label>
+        <input type="checkbox" id="rapport" name="type" value="rapport">
+        <label for="rapport">Rapport</label>
+        <input type="checkbox" id="magazine" name="type" value="magazine">
+        <label for="magazine">Magazine</label>
+      </div>
+
+      <div>
+        <label for="domaine">Domaine :</label>
+        <select id="domaine" name="domaine">
+          <optgroup label="Sciences exactes">
+            <option value="mathematiques">Mathématiques</option>
+            <option value="physique">Physique</option>
+            <option value="chimie">Chimie</option>
+          </optgroup>
+          <optgroup label="Sciences humaines">
+            <option value="histoire">Histoire</option>
+            <option value="philosophie">Philosophie</option>
+            <option value="sociologie">Sociologie</option>
+          </optgroup>
+          <optgroup label="Informatique">
+            <option value="programmation">Programmation</option>
+            <option value="reseaux">Réseaux</option>
+            <option value="ia">Intelligence artificielle</option>
+          </optgroup>
+          <optgroup label="Autres">
+            <option value="autre">Autre</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <label for="annee_de">Année de publication :</label>
+        <label for="annee_de">De :</label>
+        <input type="number" id="annee_de" name="annee_debut" min="1900" max="2025" placeholder="1900">
+        <label for="annee_a">À :</label>
+        <input type="number" id="annee_a" name="annee_fin" min="1900" max="2025" placeholder="2025">
+      </div>
+
+      <div>
+        <label for="langue">Langue :</label>
+        <select id="langue" name="langue" multiple size="4">
+          <option value="francais">Français</option>
+          <option value="anglais">Anglais</option>
+          <option value="arabe">Arabe</option>
+          <option value="wolof">Wolof</option>
+        </select>
+      </div>
+
+      <div>
+        <span>Disponibilité :</span>
+        <input type="radio" id="tous" name="disponibilite" value="tous" checked>
+        <label for="tous">Tous les documents</label>
+        <input type="radio" id="disponibles" name="disponibilite" value="disponibles">
+        <label for="disponibles">Disponibles uniquement</label>
+      </div>
+
+      <div>
+        <label for="nb_resultats">Nombre de résultats par page :</label>
+        <select id="nb_resultats" name="nb_resultats">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+
+      <div>
+        <button type="submit">Appliquer les filtres</button>
+        <button type="reset">Réinitialiser</button>
+      </div>
+
+    </fieldset>
+
+  </form>
+
+</body>
+</html>
